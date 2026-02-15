@@ -1,0 +1,13 @@
+__pycache__
+.mypy_cache/
+.pytest_cache/
+.db/
+.venv/
+.vscode/
+build/
+dist/
+*.egg-info/
+
+*.png
+test.py
+*.code-workspace
