@@ -1,4 +1,3 @@
-import pytesseract
 import io
 import json
 import re
@@ -30,8 +29,9 @@ class FirstPageFlow:
 
     def run(self) -> ConfirmTrainModel:
         # First page. Booking options
-        print('請稍等...')
+        print('正在連線高鐵訂票首頁...', flush=True)
         book_page = self.client.request_booking_page().content
+        print('正在下載驗證碼圖片...', flush=True)
         img_resp = self.client.request_security_code_img(book_page).content
         page = BeautifulSoup(book_page, features='html.parser')
 
